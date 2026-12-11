@@ -8,35 +8,35 @@
 <title>MUSIC.IOS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09090e;color:white;font-family:-apple-system,Arial,sans-serif;padding:24px 18px 35px}
+body{margin:0;background:#09090e;color:white;font-family:-apple-system,Arial,sans-serif;padding:24px 18px 180px}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:900}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
 .logo span{color:#a970ff}
 .tag{font-size:11px;color:#999;letter-spacing:2px;margin-top:5px}
-h2{font-size:29px;margin:35px 0 5px}
+h1{font-size:30px;margin:36px 0 5px}
 .muted{color:#999;font-size:14px}
-.upload{display:block;text-align:center;margin:25px 0 18px;background:linear-gradient(110deg,#7138bd,#a66aff);padding:17px;border-radius:15px;font-weight:bold}
-input[type=file]{display:none}
-input[type=search]{width:100%;padding:15px;background:#191821;border:1px solid #393044;border-radius:13px;color:white;font-size:16px}
-.tabs{display:flex;gap:10px;margin:20px 0}
-button{border:0;color:white;background:#292034;border-radius:13px;padding:13px;font-size:15px}
-.tabs button{flex:1}
-button.active{background:#793fd0}
-#songs{display:flex;flex-direction:column;gap:10px}
-.song{display:flex;align-items:center;gap:11px;background:#17151f;padding:12px;border-radius:14px}
-.cover{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(140deg,#54258c,#191323);border-radius:11px;font-size:24px}
+.search{display:flex;gap:8px;margin:24px 0}
+input{min-width:0;flex:1;padding:15px;background:#191821;border:1px solid #493265;border-radius:13px;color:white;font-size:16px}
+button{border:0;color:white;background:#292034;border-radius:13px;padding:13px;font-size:15px;cursor:pointer}
+.search button{background:#8545d4;font-weight:bold}
+.section{font-size:19px;font-weight:bold;margin:25px 0 14px}
+#results{display:flex;flex-direction:column;gap:11px}
+.track{display:flex;align-items:center;gap:12px;background:#17151f;padding:11px;border-radius:15px}
+.cover{width:58px;height:58px;object-fit:cover;border-radius:10px;background:#30213e}
 .info{flex:1;min-width:0}
-.info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.info small{color:#999}
-.heart{background:transparent;color:#c08cff;font-size:22px;padding:7px}
-.playSong{padding:10px}
-#empty{text-align:center;color:#888;padding:35px 10px}
-.player{position:sticky;bottom:10px;margin-top:25px;background:#21192d;border:1px solid #493265;border-radius:20px;padding:17px;box-shadow:0 5px 25px #0009}
-#current{text-align:center;font-weight:bold;margin-bottom:12px}
-audio{width:100%;height:38px}
-.controls{display:flex;justify-content:center;gap:18px;margin-top:10px}
-.controls button{width:48px;height:48px;border-radius:50%;font-size:20px}
-footer{text-align:center;color:#666;font-size:12px;margin-top:28px}
+.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.info small{display:block;color:#999;margin-top:6px;font-size:12px}
+.play{background:#8245cf;border-radius:50%;width:43px;height:43px}
+.heart{background:transparent;color:#bd8aff;font-size:21px;padding:7px}
+#status{color:#aaa;text-align:center;padding:22px 8px;font-size:14px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#1c1526;border-top:1px solid #573778;padding:15px 18px 24px;z-index:5}
+.now{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.now img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#30213e}
+.nowinfo{flex:1;min-width:0}
+.nowinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowinfo small{color:#aaa}
+audio{width:100%;height:35px}
+footer{text-align:center;color:#666;font-size:12px;margin-top:35px}
 </style>
 </head>
 <body>
@@ -45,136 +45,125 @@ footer{text-align:center;color:#666;font-size:12px;margin-top:28px}
   <div class="logo">MUSIC<span>.IOS</span></div>
   <div class="tag">YOUR MUSIC. YOUR WORLD.</div>
  </div>
- <div style="font-size:28px">🎧</div>
+ <div style="font-size:27px">🎧</div>
 </header>
 
-<h2>Tu música.</h2>
-<div class="muted">Tu espacio, tus canciones.</div>
+<h1>Descubre música.</h1>
+<div class="muted">Encuentra nuevos sonidos para ti.</div>
 
-<label class="upload">
- ＋ AGREGAR CANCIONES
- <input id="files" type="file" accept="audio/*" multiple>
-</label>
+<form class="search" id="searchForm">
+ <input id="query" type="search" placeholder="Canción o artista..." required>
+ <button type="submit">Buscar</button>
+</form>
 
-<input id="search" type="search" placeholder="⌕ Buscar canciones...">
-
-<div class="tabs">
- <button id="allBtn" class="active">Todo</button>
- <button id="favBtn">♥ Favoritos</button>
+<div class="section">Resultados</div>
+<div id="results">
+ <div id="status">Busca una canción para comenzar 🎵</div>
 </div>
 
-<div id="songs">
- <div id="empty">♫<br><br>Tu biblioteca está vacía.<br>Agrega tus primeras canciones.</div>
-</div>
+<footer>MUSIC.IOS · Música sin anuncios</footer>
 
 <div class="player">
- <div id="current">Selecciona una canción</div>
- <audio id="audio" controls></audio>
- <div class="controls">
-  <button id="prev">⏮</button>
-  <button id="play">▶</button>
-  <button id="next">⏭</button>
+ <div class="now">
+  <img id="nowCover" alt="" src="">
+  <div class="nowinfo">
+   <b id="nowTitle">Selecciona una canción</b>
+   <small id="nowArtist">MUSIC.IOS</small>
+  </div>
  </div>
+ <audio id="audio" controls preload="none"></audio>
 </div>
 
-<footer>MUSIC.IOS · Sin anuncios</footer>
-
 <script>
-const files=document.getElementById('files');
+const API='https://api.audius.co/v1';
+const results=document.getElementById('results');
+const query=document.getElementById('query');
 const audio=document.getElementById('audio');
-const box=document.getElementById('songs');
-const current=document.getElementById('current');
-const search=document.getElementById('search');
 
-let songs=[];
-let index=-1;
-let favorites=JSON.parse(localStorage.getItem('musicFavs')||'[]');
-let showFav=false;
+let tracks=[];
+let favorites=JSON.parse(localStorage.getItem('musicIOSFavorites')||'[]');
+
+function safeImage(track){
+ return track.artwork?.['150x150'] ||
+ track.artwork?.['480x480'] ||
+ '';
+}
+
+function playTrack(track){
+ const url=API+'/tracks/'+encodeURIComponent(track.id)+'/stream';
+ audio.src=url;
+ document.getElementById('nowTitle').textContent=track.title;
+ document.getElementById('nowArtist').textContent=
+ track.user?.name || 'Artista de Audius';
+ document.getElementById('nowCover').src=safeImage(track);
+ audio.play().catch(()=>{
+  document.getElementById('status').textContent=
+  'No se pudo iniciar esta pista. Prueba otra canción.';
+ });
+}
 
 function render(){
- box.innerHTML='';
- const term=search.value.toLowerCase();
- const list=songs.filter(s=>
-  s.name.toLowerCase().includes(term)&&
-  (!showFav||favorites.includes(s.id))
- );
- if(!list.length){
-  box.innerHTML='<div id="empty">No hay canciones para mostrar.</div>';
+ results.innerHTML='';
+ if(!tracks.length){
+  results.innerHTML='<div id="status">No se encontraron canciones.</div>';
   return;
  }
- list.forEach(song=>{
-  const i=songs.indexOf(song);
-  const el=document.createElement('div');
-  el.className='song';
-  el.innerHTML='<div class="cover">♫</div><div class="info"><b></b><small>Tu biblioteca</small></div><button class="heart"></button><button class="playSong">▶</button>';
-  el.querySelector('.info b').textContent=song.name;
-  const heart=el.querySelector('.heart');
-  heart.textContent=favorites.includes(song.id)?'♥':'♡';
+ tracks.forEach(track=>{
+  const card=document.createElement('div');
+  card.className='track';
+  const img=document.createElement('img');
+  img.className='cover';
+  img.alt='Portada';
+  img.src=safeImage(track);
+  const info=document.createElement('div');
+  info.className='info';
+  const title=document.createElement('b');
+  title.textContent=track.title||'Sin título';
+  const artist=document.createElement('small');
+  artist.textContent=track.user?.name||'Artista desconocido';
+  info.append(title,artist);
+
+  const heart=document.createElement('button');
+  heart.className='heart';
+  heart.textContent=favorites.includes(track.id)?'♥':'♡';
   heart.onclick=()=>{
-   favorites=favorites.includes(song.id)?
-    favorites.filter(x=>x!==song.id):[...favorites,song.id];
-   localStorage.setItem('musicFavs',JSON.stringify(favorites));
-   render();
+   favorites=favorites.includes(track.id)?
+    favorites.filter(id=>id!==track.id):
+    [...favorites,track.id];
+   localStorage.setItem('musicIOSFavorites',JSON.stringify(favorites));
+   heart.textContent=favorites.includes(track.id)?'♥':'♡';
   };
-  el.querySelector('.playSong').onclick=()=>playSong(i);
-  box.appendChild(el);
+
+  const play=document.createElement('button');
+  play.className='play';
+  play.textContent='▶';
+  play.onclick=()=>playTrack(track);
+
+  card.append(img,info,heart,play);
+  results.appendChild(card);
  });
 }
 
-function playSong(i){
- if(i<0||i>=songs.length)return;
- index=i;
- audio.src=songs[i].url;
- current.textContent=songs[i].name;
- audio.play().catch(()=>{});
- document.getElementById('play').textContent='Ⅱ';
+async function searchMusic(term){
+ results.innerHTML='<div id="status">Buscando música... 🎧</div>';
+ try{
+  const url=API+'/tracks/search?query='+
+   encodeURIComponent(term)+'&limit=20&sort_method=relevant';
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('API '+response.status);
+  const json=await response.json();
+  tracks=json.data||[];
+  render();
+ }catch(error){
+  results.innerHTML='<div id="status">No pudimos conectar con el catálogo. Comprueba tu conexión e inténtalo de nuevo.</div>';
+ }
 }
 
-files.onchange=()=>{
- [...files.files].forEach(file=>{
-  if(file.type.startsWith('audio/')){
-   songs.push({
-    id:Date.now()+'-'+Math.random(),
-    name:file.name.replace(/\.[^/.]+$/,''),
-    url:URL.createObjectURL(file)
-   });
-  }
- });
- render();
- if(index===-1&&songs.length)playSong(0);
- files.value='';
-};
-
-document.getElementById('play').onclick=()=>{
- if(index===-1){if(songs.length)playSong(0);return}
- if(audio.paused)audio.play();else audio.pause();
-};
-audio.onplay=()=>document.getElementById('play').textContent='Ⅱ';
-audio.onpause=()=>document.getElementById('play').textContent='▶';
-audio.onended=()=>playSong((index+1)%songs.length);
-
-document.getElementById('next').onclick=()=>{
- if(songs.length)playSong((index+1)%songs.length);
-};
-document.getElementById('prev').onclick=()=>{
- if(audio.currentTime>3)audio.currentTime=0;
- else if(songs.length)playSong((index-1+songs.length)%songs.length);
-};
-
-search.oninput=render;
-
-document.getElementById('allBtn').onclick=()=>{
- showFav=false;
- document.getElementById('allBtn').classList.add('active');
- document.getElementById('favBtn').classList.remove('active');
- render();
-};
-document.getElementById('favBtn').onclick=()=>{
- showFav=true;
- document.getElementById('favBtn').classList.add('active');
- document.getElementById('allBtn').classList.remove('active');
- render();
-};
+document.getElementById('searchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const term=query.value.trim();
+ if(term)searchMusic(term);
+});
 </script>
 </body>
 </html>
